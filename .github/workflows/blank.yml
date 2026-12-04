@@ -18,12 +18,14 @@ jobs:
 
     steps:
       - name: 检出代码仓库
-        uses: actions/checkout@v3
+        uses: actions/checkout@v5
       
       - name: 配置Python环境
-        uses: actions/setup-python@v2
+        uses: actions/setup-python@v5
         with:
           python-version: '3.11'
+          check-latest: true      # 每次都拉最新的 3.11.x
+          cache: 'pip'   
 
       - name: 安装依赖包
         run: |
